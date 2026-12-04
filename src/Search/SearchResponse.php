@@ -21,7 +21,6 @@ final class SearchResponse
      */
     public function __construct(
         public readonly string $query,
-        public readonly ?string $correctedQuery,
         public readonly int $total,
         public readonly int $page,
         public readonly int $perPage,
@@ -62,7 +61,6 @@ final class SearchResponse
 
         return new self(
             (string) ($payload['query'] ?? ''),
-            is_string($payload['corrected_query'] ?? null) ? $payload['corrected_query'] : null,
             (int) ($payload['total'] ?? 0),
             (int) ($payload['page'] ?? 1),
             (int) ($payload['per_page'] ?? 0),
