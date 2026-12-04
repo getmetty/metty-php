@@ -72,7 +72,6 @@ final class SearchApiTest extends TestCase
         $client = $this->client();
         $this->queueJson([
             'query' => 'vrtacka',
-            'corrected_query' => 'vŕtačka',
             'total' => 24,
             'page' => 1,
             'per_page' => 24,
@@ -98,7 +97,6 @@ final class SearchApiTest extends TestCase
         $product = $response->products[0];
 
         self::assertSame(24, $response->total);
-        self::assertSame('vŕtačka', $response->correctedQuery);
         self::assertSame('sku-1', $product->id);
         self::assertSame('https://e.sk/1', $product->url);
         self::assertTrue($product->inStock);

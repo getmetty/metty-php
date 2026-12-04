@@ -19,6 +19,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 
 - The nested `{"error": {"code", "message"}}` error shape is no longer decoded; the API returns the
   flat `{"error", "message"}` form only.
+- `SearchResponse::$correctedQuery` and its constructor argument. The API no longer returns
+  `corrected_query`: a typo is corrected inside the same search and the response has no separate
+  corrected query.
 
 ## [1.3.0] — 2026-10-23
 
